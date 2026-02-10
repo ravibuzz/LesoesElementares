@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulado Interativo: Semiologia Dermatológica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .option-label:hover { background-color: #f3f4f6; }
+        .correct { border-color: #10b981; background-color: #ecfdf5; }
+        .incorrect { border-color: #ef4444; background-color: #fef2f2; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen pb-12">
+
+    <!-- Header -->
+    <header class="bg-blue-700 text-white py-8 shadow-lg mb-8">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-3xl md:text-4xl font-bold mb-2">Simulado de Semiologia Dermatológica</h1>
+            <p class="text-blue-100 opacity-90">Nível: Faculdade de Medicina / Residência Médica (ENARE, ENAMED)</p>
+            <div class="mt-4 flex justify-center gap-4 text-sm">
+                <span class="bg-blue-600 px-3 py-1 rounded-full"><i class="fas fa-list-check mr-2"></i>25 Questões</span>
+                <span class="bg-blue-600 px-3 py-1 rounded-full"><i class="fas fa-microscope mr-2"></i>Gabarito Comentado</span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 max-w-4xl">
+        
+        <div id="quiz-container">
+            <!-- As questões serão injetadas aqui pelo JavaScript -->
+        </div>
+
+        <!-- Botão de Finalizar -->
+        <div class="mt-8 text-center">
+            <button id="finish-btn" onclick="calculateScore()" class="bg-blue-700 hover:bg-blue-800 text-white font-bold py-4 px-8 rounded-lg shadow-md transition-all">
+                Finalizar Simulado e Ver Pontuação
+            </button>
+        </div>
+
+        <!-- Resultado Final -->
+        <div id="result-modal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+            <div class="bg-white rounded-xl p-8 max-w-md w-full text-center shadow-2xl">
+                <h2 class="text-2xl font-bold mb-4 text-gray-800">Resultado do Simulado</h2>
+                <div id="score-display" class="text-5xl font-bold text-blue-700 mb-4">0/25</div>
+                <p id="score-message" class="text-gray-600 mb-6"></p>
+                <button onclick="closeModal()" class="bg-blue-700 text-white px-6 py-2 rounded-lg font-semibold">Revisar Questões</button>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const questions = [
+            // TÓPICO 1: SEMIOLOGIA E MÉTODOS
+            {
+                topic: "Semiologia e Métodos de Exame",
+                q: "1. Paciente de 45 anos apresenta lesões eritemato-violáceas em membros inferiores. Ao exame, o médico realiza a vitropressão, observando que a coloração não desaparece. Assinale a alternativa correta:",
+                options: [
+                    "O fenômeno observado indica que a lesão é um eritema causado por vasodilatação ativa.",
+                    "A negatividade da vitropressão confirma o diagnóstico de pápula inflamatória simples.",
+                    "O achado é característico de púrpura, indicando extravasamento de hemácias no espaço extravascular.",
+                    "A vitropressão serve exclusivamente para diferenciar lesões líquidas de lesões sólidas.",
+                    "Caso a lesão desaparecesse à pressão, estaríamos diante de uma equimose em estágio inicial."
+                ],
+                correct: 2,
+                commentary: "A vitropressão diferencia eritema (que clareia pois o sangue está no vaso) de púrpura (que não clareia pois o sangue está fora do vaso). <br><b>A) Incorreta:</b> Eritema clareia.<br><b>B) Incorreta:</b> Indica depósito de sangue/pigmento.<br><b>C) Correta:</b> Definição clássica de púrpura.<br><b>D) Incorreta:</b> Diferencia eritema de púrpura/granuloma.<br><b>E) Incorreta:</b> Equimose é púrpura, logo não clareia."
+            },
+            {
+                topic: "Semiologia e Métodos de Exame",
+                q: "2. Um médico avalia paciente com lesões recidivantes que não estão presentes no momento. O paciente traz fotos. Qual a conduta mais adequada?",
+                options: [
+                    "Ignorar as fotos e solicitar que o paciente retorne apenas quando as lesões estiverem ativas.",
+                    "Valorizar o registro fotográfico e realizar a anamnese direcionada, considerando que muitos tópicos 'mascaram' as lesões.",
+                    "Prescrever corticoide de alta potência imediatamente para evitar a recidiva.",
+                    "Basear o diagnóstico exclusivamente na palpação da área previamente acometida.",
+                    "Solicitar biópsia de pele sã na área onde o paciente refere que as lesões costumam aparecer."
+                ],
+                correct: 1,
+                commentary: "<b>A) Incorreta:</b> Fotos ajudam muito em lesões efêmeras.<br><b>B) Correta:</b> É preciso cautela com tópicos que alteram a morfologia (máscara).<br><b>C) Incorreta:</b> Conduta empírica perigosa.<br><b>D) Incorreta:</b> Muitas dermatoses não deixam alterações táteis permanentes.<br><b>E) Incorreta:</b> Biópsias requerem lesões ativas."
+            },
+            {
+                topic: "Semiologia e Métodos de Exame",
+                q: "3. Sobre a palpação no exame dermatológico, assinale a alternativa que descreve corretamente a utilidade desta manobra:",
+                options: [
+                    "A palpação deve ser evitada em lesões purulentas.",
+                    "Ela permite diferenciar uma mancha (não palpável) de uma pápula ou placa (palpáveis).",
+                    "Através dela, define-se que um nódulo é uma lesão exclusivamente epidérmica.",
+                    "A palpação é irrelevante em lesões de conteúdo líquido.",
+                    "A digitopressão é utilizada apenas para avaliar o tempo de enchimento capilar."
+                ],
+                correct: 1,
+                commentary: "<b>A) Incorreta:</b> Palpa-se com luvas.<br><b>B) Correta:</b> Relevo define pápulas/placas.<br><b>C) Incorreta:</b> Nódulo é profundo (derme/hipoderme).<br><b>D) Incorreta:</b> Ajuda na avaliação de tensão (tensa vs flácida).<br><b>E) Incorreta:</b> Crucial para diferenciar eritema/púrpura."
+            },
+            {
+                topic: "Semiologia e Métodos de Exame",
+                q: "4. Durante a descrição de um exame físico no prontuário médico, qual princípio deve ser seguido?",
+                options: [
+                    "Utilizar termos genéricos como 'feridas' e 'bolinhas'.",
+                    "Focar exclusivamente na queixa principal, omitindo outras localizações.",
+                    "Descrever a morfologia de forma que o texto funcione como uma 'fotografia' do dia da consulta.",
+                    "Priorizar o diagnóstico final no corpo da descrição, dispensando lesões elementares.",
+                    "Omitir a presença de crostas ou escamas."
+                ],
+                correct: 2,
+                commentary: "<b>A) Incorreta:</b> Use termos técnicos.<br><b>B) Incorreta:</b> Exame deve ser completo.<br><b>C) Correta:</b> Descrição técnica é para seguimento evolutivo.<br><b>D) Incorreta:</b> Descrição é técnica; diagnóstico é conclusão.<br><b>E) Incorreta:</b> Secundárias contam a evolução da doença."
+            },
+            {
+                topic: "Semiologia e Métodos de Exame",
+                q: "5. No que diz respeito aos instrumentos auxiliares, a dermatoscopia destaca-se por:",
+                options: [
+                    "Substituir completamente a necessidade de biópsias.",
+                    "Ser de uso exclusivo para o diagnóstico de micoses superficiais.",
+                    "Permitir a visualização de estruturas e padrões vasculares não visíveis a olho nu.",
+                    "Funcionar através da emissão de radiação infravermelha.",
+                    "Ser útil apenas em pacientes com fototipos altos (pele negra)."
+                ],
+                correct: 2,
+                commentary: "<b>A) Incorreta:</b> Biópsia é padrão-ouro histológico.<br><b>B) Incorreta:</b> Uso amplo em tumores e inflamações.<br><b>C) Correta:</b> Visão subsuperficial ampliada.<br><b>D) Incorreta:</b> É óptica de luz visível.<br><b>E) Incorreta:</b> Útil em todos os fototipos."
+            },
+
+            // TÓPICO 2: LESÕES PRIMÁRIAS
+            {
+                topic: "Lesões Elementares Primárias",
+                q: "6. Lactente com mancha acastanhada no tronco de 2 cm presente desde o nascimento. Classificação técnica correta:",
+                options: [
+                    "Mácula; hipercromia por acúmulo de melanina.",
+                    "Pápula; acromia por ausência de melanócitos.",
+                    "Mancha; hipercromia.",
+                    "Placa; hipocromia por diminuição de pigmento.",
+                    "Nódulo; eritema fixo."
+                ],
+                correct: 2,
+                commentary: "<b>A) Incorreta:</b> Mácula < 1cm.<br><b>B) Incorreta:</b> Pápula é sólida e elevada.<br><b>C) Correta:</b> Mancha > 1cm plana. Hipercromia (cor escura).<br><b>D) Incorreta:</b> Placa é elevada.<br><b>E) Incorreta:</b> Nódulo é sólido e profundo."
+            },
+            {
+                topic: "Lesões Elementares Primárias",
+                q: "7. A confluência de múltiplas lesões sólidas, elevadas e circunscritas, menores que 1 cm, resulta em:",
+                options: [
+                    "Mancha hipercromática.",
+                    "Placa eritematosa.",
+                    "Vesícula serosa.",
+                    "Pústula asséptica.",
+                    "Atrofia epidérmica."
+                ],
+                correct: 1,
+                commentary: "<b>A) Incorreta:</b> Mancha é plana.<br><b>B) Correta:</b> Confluência de pápulas forma placa.<br><b>C) Incorreta:</b> Líquida.<br><b>D) Incorreta:</b> Conteúdo purulento.<br><b>E) Incorreta:</b> Secundária (perda de tecido)."
+            },
+            {
+                topic: "Lesões Elementares Primárias",
+                q: "8. Lesão em dorso mais facilmente percebida pelo tato do que pela visão, medindo 3 cm na hipoderme:",
+                options: [
+                    "Pápula.",
+                    "Placa.",
+                    "Nódulo.",
+                    "Mancha hipocrômica.",
+                    "Petéquia."
+                ],
+                correct: 2,
+                commentary: "<b>A) Incorreta:</b> Superficial e pequena.<br><b>B) Incorreta:</b> Mais visível que palpável.<br><b>C) Correta:</b> Nódulos são profundos e táteis.<br><b>D) Incorreta:</b> Plana.<br><b>E) Incorreta:</b> Púrpura < 1cm."
+            },
+            {
+                topic: "Lesões Elementares Primárias",
+                q: "9. Sobre os conceitos de hipocromia e acromia, assinale a correta:",
+                options: [
+                    "A acromia é a diminuição parcial da melanina.",
+                    "A hipocromia é a ausência total de melanina.",
+                    "Ambas são lesões sólidas palpáveis.",
+                    "A hipocromia representa diminuição da cor, a acromia a ausência total.",
+                    "São sempre acompanhadas de descamação."
+                ],
+                correct: 3,
+                commentary: "<b>A) Incorreta:</b> Acromia é total.<br><b>B) Incorreta:</b> Hipocromia é parcial.<br><b>C) Incorreta:</b> São planas.<br><b>D) Correta:</b> Definição técnica precisa.<br><b>E) Incorreta:</b> Podem ser lisas."
+            },
+            {
+                topic: "Lesões Elementares Primárias",
+                q: "10. O eritema é uma das lesões mais comuns. Sobre ele, é correto afirmar:",
+                options: [
+                    "Decorre de extravasamento de hemácias.",
+                    "É causado por vasoconstrição periférica.",
+                    "É mancha avermelhada por vasodilatação que desaparece à pressão.",
+                    "É lesão líquida citrina > 1 cm.",
+                    "Sempre indica processo neoplásico maligno."
+                ],
+                correct: 2,
+                commentary: "<b>A) Incorreta:</b> Púrpura.<br><b>B) Incorreta:</b> Vasodilatação.<br><b>C) Correta:</b> Definição semiológica clássica.<br><b>D) Incorreta:</b> Bolha.<br><b>E) Incorreta:</b> Ocorre em inflamações simples e alergias."
+            },
+
+            // TÓPICO 3: LÍQUIDAS E VASCULARES
+            {
+                topic: "Conteúdo Líquido e Vasculares",
+                q: "11. Lesões líquidas > 1 cm que se rompem facilmente (flácidas):",
+                options: [
+                    "Vesícula tensa.",
+                    "Pústula séptica.",
+                    "Bolha flácida.",
+                    "Hematoma em reabsorção.",
+                    "Cisto epitelial."
+                ],
+                correct: 2,
+                commentary: "<b>A) Incorreta:</b> < 1cm.<br><b>B) Incorreta:</b> Conteúdo é pus.<br><b>C) Correta:</b> Bolhas flácidas têm clivagem superficial.<br><b>D) Incorreta:</b> Coleção sanguínea profunda.<br><b>E) Incorreta:</b> Revestido por epitélio."
+            },
+            {
+                topic: "Conteúdo Líquido e Vasculares",
+                q: "12. Lesões purulentas de 0,5 cm após depilação. Qual a lesão primária?",
+                options: [
+                    "Vesícula; asséptica.",
+                    "Pústula; pode ser séptica ou asséptica.",
+                    "Bolha; necrótica.",
+                    "Abscesso; purulento.",
+                    "Pápula; hemorrágica."
+                ],
+                correct: 1,
+                commentary: "<b>A) Incorreta:</b> Purulento = pústula.<br><b>B) Correta:</b> Pústula (< 1cm, pus).<br><b>C) Incorreta:</b> > 1cm.<br><b>D) Incorreta:</b> Abscesso é coleção maior e profunda.<br><b>E) Incorreta:</b> Sólida."
+            },
+            {
+                topic: "Conteúdo Líquido e Vasculares",
+                q: "13. Diferença entre equimose e hematoma:",
+                options: [
+                    "A equimose é palpável e o hematoma não.",
+                    "O hematoma é mancha (não palpável).",
+                    "A equimose é púrpura > 1 cm plana; o hematoma é abaulamento palpável.",
+                    "Ambas desaparecem à vitropressão.",
+                    "O hematoma torna-se acastanhado em 3 dias."
+                ],
+                correct: 2,
+                commentary: "<b>A) Incorreta:</b> Invertido.<br><b>B) Incorreta:</b> Invertido.<br><b>C) Correta:</b> Equimose é infiltração; hematoma é coleção.<br><b>D) Incorreta:</b> Púrpuras não clareiam.<br><b>E) Incorreta:</b> Castanho demora mais (D10+)."
+            },
+            {
+                topic: "Conteúdo Líquido e Vasculares",
+                q: "14. Lesões purpúricas puntiformes < 1 cm que não somem à pressão:",
+                options: [
+                    "Manchas eritematosas.",
+                    "Petéquias.",
+                    "Pápulas acrômicas.",
+                    "Equimoses.",
+                    "Vibices."
+                ],
+                correct: 1,
+                commentary: "<b>A) Incorreta:</b> Eritema some.<br><b>B) Correta:</b> Definição de petéquia.<br><b>C) Incorreta:</b> São planas e coloridas.<br><b>D) Incorreta:</b> > 1cm.<br><b>E) Incorreta:</b> Lineares."
+            },
+            {
+                topic: "Conteúdo Líquido e Vasculares",
+                q: "15. A vesícula é definida como:",
+                options: [
+                    "Coleção purulenta profunda.",
+                    "Lesão elevada, circunscrita, < 1 cm, conteúdo claro/seroso.",
+                    "Cavidade revestida contendo queratina.",
+                    "Lesão plana avermelhada.",
+                    "Lesão maior que 2 cm hemorrágica."
+                ],
+                correct: 1,
+                commentary: "<b>A) Incorreta:</b> Abscesso.<br><b>B) Correta:</b> Definição clássica.<br><b>C) Incorreta:</b> Cisto.<br><b>D) Incorreta:</b> Eritema.<br><b>E) Incorreta:</b> Bolha ou hematoma."
+            },
+
+            // TÓPICO 4: SECUNDÁRIAS
+            {
+                topic: "Secundárias e Evolutivas",
+                q: "16. Perda total da epiderme atingindo derme profunda e deixando cicatriz:",
+                options: [
+                    "Erosão.",
+                    "Escoriação.",
+                    "Ulceração.",
+                    "Fissura.",
+                    "Liquenificação."
+                ],
+                correct: 2,
+                commentary: "<b>A) Incorreta:</b> Parcial, não deixa cicatriz.<br><b>B) Incorreta:</b> Trauma por coçar.<br><b>C) Correta:</b> Perda total, deixa marca.<br><b>D) Incorreta:</b> Fenda linear.<br><b>E) Incorreta:</b> Espessamento."
+            },
+            {
+                topic: "Secundárias e Evolutivas",
+                q: "17. 'Crostas melicéricas' (cor de mel) resultam de:",
+                options: [
+                    "Ressecamento de sangue arterial.",
+                    "Acúmulo de estrato córneo.",
+                    "Desidratação de exsudato seroso ou purulento.",
+                    "Atrofia da derme.",
+                    "Uso crônico de corticoide."
+                ],
+                correct: 2,
+                commentary: "<b>A) Incorreta:</b> Hemática (vermelho-escuro).<br><b>B) Incorreta:</b> Escamas.<br><b>C) Correta:</b> Soro/pus seco = melicérica.<br><b>D) Incorreta:</b> Depressão.<br><b>E) Incorreta:</b> Gera atrofia."
+            },
+            {
+                topic: "Secundárias e Evolutivas",
+                q: "18. Pele grossa, com acentuação dos sulcos e aspecto quadriculado por coçadura crônica:",
+                options: [
+                    "Atrofia.",
+                    "Cicatriz.",
+                    "Liquenificação.",
+                    "Escama nacarada.",
+                    "Pústula asséptica."
+                ],
+                correct: 2,
+                commentary: "<b>A) Incorreta:</b> Afina a pele.<br><b>B) Incorreta:</b> Sem anexos.<br><b>C) Correta:</b> Espessamento reacional.<br><b>D) Incorreta:</b> Desprendimento córneo.<br><b>E) Incorreta:</b> Líquida."
+            },
+            {
+                topic: "Secundárias e Evolutivas",
+                q: "19. Sobre erosão e ulceração, assinale a correta:",
+                options: [
+                    "Erosão deixa cicatrizes hipertróficas.",
+                    "Ulceração atinge apenas a camada córnea.",
+                    "Erosão geralmente não deixa cicatriz pois preserva restos epiteliais.",
+                    "Ulceração é causada apenas por isotretinoína.",
+                    "Escoriação é ulceração profunda."
+                ],
+                correct: 2,
+                commentary: "<b>A) Incorreta:</b> Não deixa marcas.<br><b>B) Incorreta:</b> Profunda.<br><b>C) Correta:</b> Regeneração vs Reparação.<br><b>D) Incorreta:</b> Várias causas (venosa, pressão).<br><b>E) Incorreta:</b> Escoriação é superficial."
+            },
+            {
+                topic: "Secundárias e Evolutivas",
+                q: "20. Desprendimento de lâminas esbranquiçadas e secas sobre placa eritematosa na Psoríase:",
+                options: [
+                    "Escamas.",
+                    "Crostas hemáticas.",
+                    "Cistos queratinizados.",
+                    "Escoriações lineares.",
+                    "Hematomas subepidérmicos."
+                ],
+                correct: 0,
+                commentary: "<b>A) Correta:</b> Desprendimento do estrato córneo.<br><b>B) Incorreta:</b> Sangue seco.<br><b>C) Incorreta:</b> Profundos.<br><b>D) Incorreta:</b> Trauma físico.<br><b>E) Incorreta:</b> Sangue profundo."
+            },
+
+            // TÓPICO 5: MORFOLOGIA E RACIOCÍNIO
+            {
+                topic: "Morfologia e Raciocínio",
+                q: "21. 'Placa eritematosa bem delimitada, superfície papulosa e crostículas acastanhadas' é compatível com:",
+                options: [
+                    "Lúpus Sistêmico agudo.",
+                    "Doença de Bowen (CEC in situ).",
+                    "Vitiligo universal.",
+                    "Púrpura Senil.",
+                    "Atrofia por corticoide."
+                ],
+                correct: 1,
+                commentary: "<b>A) Incorreta:</b> Eritema mal delimitado.<br><b>B) Correta:</b> Clássica placa eritemato-escamosa delimitada.<br><b>C) Incorreta:</b> Mancha branca.<br><b>D) Incorreta:</b> Púrpura plana.<br><b>E) Incorreta:</b> Pele fina."
+            },
+            {
+                topic: "Morfologia e Raciocínio",
+                q: "22. Termos 'anular' ou 'policíclica' referem-se a:",
+                options: [
+                    "Cor da lesão.",
+                    "Localização anatômica.",
+                    "Forma e padrão de distribuição.",
+                    "Profundidade da lesão.",
+                    "Presença de prurido."
+                ],
+                correct: 2,
+                commentary: "<b>A) Incorreta:</b> Pigmento.<br><b>B) Incorreta:</b> Anatomia.<br><b>C) Correta:</b> Descrição geométrica/formato.<br><b>D) Incorreta:</b> Palpação.<br><b>E) Incorreta:</b> Sintoma."
+            },
+            {
+                topic: "Morfologia e Raciocínio",
+                q: "23. Lesão eritematosa com bordas papulosas e centro mais claro, com crostas melicéricas sugere:",
+                options: [
+                    "Psoríase vulgar.",
+                    "Impetigo (forma contagiosa).",
+                    "Melanoma.",
+                    "Hemangioma.",
+                    "Esclerodermia."
+                ],
+                correct: 1,
+                commentary: "<b>A) Incorreta:</b> Escamas nacaradas.<br><b>B) Correta:</b> Padrão anular e melicérico clássico.<br><b>C) Incorreta:</b> Pigmentado.<br><b>D) Incorreta:</b> Vascular sólido.<br><b>E) Incorreta:</b> Endurecido."
+            },
+            {
+                topic: "Morfologia e Raciocínio",
+                q: "24. 'Placa eritematosa, infiltrada, com centro descamativo e bordas elevadas' auxilia no diagnóstico de:",
+                options: [
+                    "Urticária aguda.",
+                    "Lúpus subagudo.",
+                    "Acne grau I.",
+                    "Alopécia areata.",
+                    "Efélides (sardas)."
+                ],
+                correct: 1,
+                commentary: "<b>A) Incorreta:</b> É fugaz.<br><b>B) Correta:</b> Infiltração e descamação central são típicos de colagenoses/granulomas.<br><b>C) Incorreta:</b> Comedões.<br><b>D) Incorreta:</b> Só perda de cabelo.<br><b>E) Incorreta:</b> Manchas planas."
+            },
+            {
+                topic: "Morfologia e Raciocínio",
+                q: "25. 'Fios em ponto de exclamação' é achado para identificar:",
+                options: [
+                    "Eczemátide.",
+                    "Alopécia areata.",
+                    "Psoríase ungueal.",
+                    "Escabiose.",
+                    "Hanseníase."
+                ],
+                correct: 1,
+                commentary: "<b>A) Incorreta:</b> Mancha branca.<br><b>B) Correta:</b> Patognomônico na periferia da placa de areata.<br><b>C) Incorreta:</b> Pitting ungueal.<br><b>D) Incorreta:</b> Túneis e prurido.<br><b>E) Incorreta:</b> Anestesia e placas."
+            }
+        ];
+
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            let currentTopic = "";
+
+            questions.forEach((q, index) => {
+                if (q.topic !== currentTopic) {
+                    currentTopic = q.topic;
+                    const topicHeader = document.createElement('h2');
+                    topicHeader.className = "text-xl font-bold text-blue-800 mt-12 mb-6 border-l-4 border-blue-700 pl-4";
+                    topicHeader.innerText = currentTopic;
+                    container.appendChild(topicHeader);
+                }
+
+                const card = document.createElement('div');
+                card.className = "bg-white rounded-xl shadow-sm border border-gray-200 p-6 mb-6 transition-all";
+                card.id = `q-card-${index}`;
+
+                let optionsHtml = q.options.map((opt, i) => `
+                    <label class="option-label flex items-start gap-3 p-3 rounded-lg border border-gray-100 cursor-pointer transition-colors mb-2" onclick="selectOption(${index}, ${i})">
+                        <input type="radio" name="q${index}" value="${i}" class="mt-1">
+                        <span class="text-gray-700">${opt}</span>
+                    </label>
+                `).join('');
+
+                card.innerHTML = `
+                    <p class="font-semibold text-gray-800 mb-4">${q.q}</p>
+                    <div id="options-${index}">${optionsHtml}</div>
+                    <div id="feedback-${index}" class="hidden mt-4 p-4 rounded-lg text-sm leading-relaxed"></div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function selectOption(qIdx, optIdx) {
+            // Se já foi respondido e mostrado feedback, não deixa mudar (opcional)
+            // Mas aqui vamos permitir marcar, e mostrar o comentário após o botão de finalizar ou individualmente.
+            // Para ser um treino melhor, vamos mostrar o comentário ao clicar.
+            const feedbackDiv = document.getElementById(`feedback-${qIdx}`);
+            const card = document.getElementById(`q-card-${qIdx}`);
+            const isCorrect = optIdx === questions[qIdx].correct;
+
+            // Reset labels
+            const labels = document.querySelectorAll(`#options-${qIdx} .option-label`);
+            labels.forEach(l => {
+                l.classList.remove('correct', 'incorrect');
+                l.style.opacity = "0.6";
+            });
+
+            const selectedLabel = labels[optIdx];
+            if (isCorrect) {
+                selectedLabel.classList.add('correct');
+                feedbackDiv.className = "mt-4 p-4 rounded-lg text-sm leading-relaxed bg-green-50 text-green-800 border border-green-200";
+                feedbackDiv.innerHTML = `<strong><i class="fas fa-check-circle mr-2"></i>Correto!</strong><br><br>${questions[qIdx].commentary}`;
+            } else {
+                selectedLabel.classList.add('incorrect');
+                labels[questions[qIdx].correct].classList.add('correct');
+                feedbackDiv.className = "mt-4 p-4 rounded-lg text-sm leading-relaxed bg-red-50 text-red-800 border border-red-200";
+                feedbackDiv.innerHTML = `<strong><i class="fas fa-times-circle mr-2"></i>Incorreto</strong><br><br>${questions[qIdx].commentary}`;
+            }
+            feedbackDiv.classList.remove('hidden');
+            labels[questions[qIdx].correct].style.opacity = "1";
+            selectedLabel.style.opacity = "1";
+        }
+
+        function calculateScore() {
+            let score = 0;
+            questions.forEach((q, index) => {
+                const selected = document.querySelector(`input[name="q${index}"]:checked`);
+                if (selected && parseInt(selected.value) === q.correct) {
+                    score++;
+                }
+            });
+
+            const modal = document.getElementById('result-modal');
+            const display = document.getElementById('score-display');
+            const msg = document.getElementById('score-message');
+
+            display.innerText = `${score}/25`;
+            
+            if(score >= 20) msg.innerText = "Excelente! Você tem um domínio sólido de Semiologia Dermatológica. Pronto para o ENARE!";
+            else if(score >= 15) msg.innerText = "Bom desempenho! Revise os comentários das questões que errou para fechar as lacunas.";
+            else msg.innerText = "Continue estudando! Dermatologia exige olhar treinado e domínio das lesões elementares.";
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('result-modal').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        window.onload = renderQuiz;
+    </script>
+</body>
+</html>
